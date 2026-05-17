@@ -20,6 +20,7 @@ class StoreProductRequest extends FormRequest
             'barcode' => ['nullable', 'string', 'max:60', 'unique:products,barcode'],
             'unit' => ['required', 'string', 'max:30'],
             'description' => ['nullable', 'string', 'max:1000'],
+            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:3072'],
             'cost_price' => ['required', 'numeric', 'min:0'],
             'selling_price' => ['required', 'numeric', 'min:0'],
             'stock_on_hand' => ['required', 'integer', 'min:0'],

@@ -63,7 +63,7 @@
                     @foreach ($recentSales as $sale)
                         <div class="rounded-xl border border-neutral-200 px-4 py-3 dark:border-neutral-800">
                             <div class="flex items-center justify-between">
-                                <div><p class="font-medium text-neutral-900 dark:text-white">{{ $sale->sale_number }}</p><p class="text-sm text-neutral-500 dark:text-neutral-400">{{ $sale->customer?->name ?? 'Walk-in Customer' }}</p></div>
+                                <div><p class="font-medium text-neutral-900 dark:text-white">{{ $sale->sale_number }}</p><p class="text-sm text-neutral-500 dark:text-neutral-400">{{ $sale->customer?->name ?? 'Pelanggan umum' }}</p></div>
                                 <div class="text-right"><p class="font-medium text-neutral-900 dark:text-white">Rp {{ number_format((float) $sale->total_amount, 0, ',', '.') }}</p><p class="text-sm text-neutral-500 dark:text-neutral-400">{{ $sale->cashier->name }}</p></div>
                             </div>
                         </div>

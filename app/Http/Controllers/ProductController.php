@@ -7,6 +7,7 @@ use App\Http\Requests\UpdateProductRequest;
 use App\Models\Product;
 use App\Models\ProductCategory;
 use App\Models\StockMovement;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
@@ -23,6 +24,8 @@ class ProductController extends Controller
     {
         $this->ensureAdmin();
 
+        $imagePath = $request->file('image')?->store('products', 'public');
+
         $product = Product::query()->create([
             'product_category_id' => $request->input('product_category_id') ?: null,
             'name' => $request->string('name')->value(),
@@ -31,6 +34,7 @@ class ProductController extends Controller
             'barcode' => $request->string('barcode')->value() ?: null,
             'unit' => $request->string('unit')->value(),
             'description' => $request->string('description')->value() ?: null,
+            'image_path' => $imagePath,
             'cost_price' => $request->input('cost_price'),
             'selling_price' => $request->input('selling_price'),
             'stock_on_hand' => $request->integer('stock_on_hand'),
@@ -56,6 +60,16 @@ class ProductController extends Controller
     {
         $this->ensureAdmin();
 
+        $imagePath = $product->image_path;
+
+        if ($request->hasFile('image')) {
+            if ($imagePath) {
+                Storage::disk('public')->delete($imagePath);
+            }
+
+            $imagePath = $request->file('image')->store('products', 'public');
+        }
+
         $product->update([
             'product_category_id' => $request->input('product_category_id') ?: null,
             'name' => $request->string('name')->value(),
@@ -64,6 +78,7 @@ class ProductController extends Controller
             'barcode' => $request->string('barcode')->value() ?: null,
             'unit' => $request->string('unit')->value(),
             'description' => $request->string('description')->value() ?: null,
+            'image_path' => $imagePath,
             'cost_price' => $request->input('cost_price'),
             'selling_price' => $request->input('selling_price'),
             'low_stock_threshold' => $request->integer('low_stock_threshold'),

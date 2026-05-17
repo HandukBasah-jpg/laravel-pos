@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Product;
+use App\Models\ProductCategory;
 use App\Models\Sale;
 use App\Models\User;
 use Database\Seeders\PosSeeder;
@@ -35,7 +36,24 @@ it('creates a cashier sale and reduces stock', function () {
     $this->seed(PosSeeder::class);
 
     $cashier = User::query()->where('role', 'cashier')->firstOrFail();
-    $product = Product::query()->where('sku', 'BEV-002')->firstOrFail();
+    $category = ProductCategory::query()->create([
+        'name' => 'Minuman',
+        'slug' => 'minuman',
+        'is_active' => true,
+    ]);
+    $product = Product::query()->create([
+        'product_category_id' => $category->id,
+        'name' => 'Teh Lemon',
+        'slug' => 'teh-lemon',
+        'sku' => 'BEV-002',
+        'barcode' => '899100000002',
+        'unit' => 'cup',
+        'cost_price' => 8000,
+        'selling_price' => 18000,
+        'stock_on_hand' => 30,
+        'low_stock_threshold' => 8,
+        'is_active' => true,
+    ]);
     $startingStock = $product->stock_on_hand;
 
     $this->actingAs($cashier)
@@ -52,7 +70,7 @@ it('creates a cashier sale and reduces stock', function () {
         ])
         ->assertRedirect(route('cashier.index'));
 
-    expect(Sale::query()->count())->toBeGreaterThan(1);
+    expect(Sale::query()->count())->toBe(1);
     expect($product->fresh()->stock_on_hand)->toBe($startingStock - 2);
 });
 

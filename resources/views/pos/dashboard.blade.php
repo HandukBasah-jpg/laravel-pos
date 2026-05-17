@@ -3,10 +3,10 @@
         @include('pos.partials.flash')
 
         <div class="rounded-3xl border border-neutral-200 bg-white p-6 shadow-sm dark:border-neutral-800 dark:bg-neutral-900">
-            <p class="text-sm font-medium uppercase tracking-[0.24em] text-neutral-500 dark:text-neutral-400">Laravel POS</p>
-            <h1 class="mt-2 text-3xl font-semibold text-neutral-950 dark:text-white">Feature set sekarang sudah mengikuti project Next.js POS.</h1>
+            <p class="text-sm font-medium uppercase tracking-[0.24em] text-neutral-500 dark:text-neutral-400">Admin Dashboard</p>
+            <h1 class="mt-2 text-3xl font-semibold text-neutral-950 dark:text-white">Ringkasan operasional toko hari ini.</h1>
             <p class="mt-3 max-w-3xl text-sm text-neutral-600 dark:text-neutral-300">
-                Dashboard admin, workspace kasir, produk dan kategori, adjustment stok, riwayat penjualan, dan manajemen user sudah terhubung ke Eloquent.
+                Pantau penjualan, jumlah produk aktif, kategori, user, dan kondisi stok dari satu halaman admin.
             </p>
         </div>
 
@@ -25,7 +25,7 @@
                 <div class="space-y-3">
                     @forelse ($latestSales as $sale)
                         <div class="flex items-center justify-between rounded-xl border border-neutral-200 px-4 py-3 dark:border-neutral-800">
-                            <div><p class="font-medium text-neutral-900 dark:text-white">{{ $sale->sale_number }}</p><p class="text-sm text-neutral-500 dark:text-neutral-400">{{ $sale->customer?->name ?? 'Walk-in Customer' }} · {{ $sale->cashier->name }}</p></div>
+                            <div><p class="font-medium text-neutral-900 dark:text-white">{{ $sale->sale_number }}</p><p class="text-sm text-neutral-500 dark:text-neutral-400">{{ $sale->customer?->name ?? 'Pelanggan umum' }} · {{ $sale->cashier->name }}</p></div>
                             <div class="text-right"><p class="font-medium text-neutral-900 dark:text-white">Rp {{ number_format((float) $sale->total_amount, 0, ',', '.') }}</p><p class="text-sm text-neutral-500 dark:text-neutral-400">{{ $sale->payments->first()?->method ?? 'cash' }}</p></div>
                         </div>
                     @empty

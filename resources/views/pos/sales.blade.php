@@ -19,7 +19,7 @@
                     @forelse ($sales as $sale)
                         <a href="{{ route('sales.index', array_filter($filters + ['sale' => $sale->sale_number])) }}" class="block rounded-2xl border px-4 py-3 {{ $selectedSale?->id === $sale->id ? 'border-neutral-950 bg-neutral-950 text-white dark:border-white dark:bg-white dark:text-neutral-950' : 'border-neutral-200 dark:border-neutral-800' }}">
                             <div class="flex items-center justify-between">
-                                <div><p class="font-medium">{{ $sale->sale_number }}</p><p class="text-sm {{ $selectedSale?->id === $sale->id ? 'text-neutral-300 dark:text-neutral-700' : 'text-neutral-500 dark:text-neutral-400' }}">{{ $sale->customer?->name ?? 'Walk-in Customer' }} · {{ $sale->cashier->name }}</p></div>
+                                <div><p class="font-medium">{{ $sale->sale_number }}</p><p class="text-sm {{ $selectedSale?->id === $sale->id ? 'text-neutral-300 dark:text-neutral-700' : 'text-neutral-500 dark:text-neutral-400' }}">{{ $sale->customer?->name ?? 'Pelanggan umum' }} · {{ $sale->cashier->name }}</p></div>
                                 <div class="text-right"><p class="font-medium">Rp {{ number_format((float) $sale->total_amount, 0, ',', '.') }}</p><p class="text-sm {{ $selectedSale?->id === $sale->id ? 'text-neutral-300 dark:text-neutral-700' : 'text-neutral-500 dark:text-neutral-400' }}">{{ $sale->sold_at->format('d M Y H:i') }}</p></div>
                             </div>
                         </a>
@@ -44,7 +44,7 @@
                         @endforeach
                     </div>
                     <div class="mt-5 space-y-2 border-t border-neutral-200 pt-4 text-sm dark:border-neutral-800">
-                        <div class="flex items-center justify-between"><span class="text-neutral-500 dark:text-neutral-400">Customer</span><span class="text-neutral-900 dark:text-white">{{ $selectedSale->customer?->name ?? 'Walk-in Customer' }}</span></div>
+                        <div class="flex items-center justify-between"><span class="text-neutral-500 dark:text-neutral-400">Customer</span><span class="text-neutral-900 dark:text-white">{{ $selectedSale->customer?->name ?? 'Pelanggan umum' }}</span></div>
                         <div class="flex items-center justify-between"><span class="text-neutral-500 dark:text-neutral-400">Cashier</span><span class="text-neutral-900 dark:text-white">{{ $selectedSale->cashier->name }}</span></div>
                         <div class="flex items-center justify-between"><span class="text-neutral-500 dark:text-neutral-400">Total</span><span class="text-lg font-semibold text-neutral-900 dark:text-white">Rp {{ number_format((float) $selectedSale->total_amount, 0, ',', '.') }}</span></div>
                     </div>
