@@ -1,0 +1,4 @@
+[mcp_servers.laravel-boost]
+command = "php"
+args = ["artisan", "boost:mcp"]
+cwd = "C:\\Users\\zakir\\Documents\\LATIHAN\\test-laravel-pos\\example-app"
