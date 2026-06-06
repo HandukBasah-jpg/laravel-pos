@@ -1,5 +1,16 @@
 <x-layouts::auth :title="__('Log in')">
-    <div class="flex flex-col gap-6">
+    <div class="relative flex flex-col gap-6">
+        <a
+            href="{{ route('home') }}"
+            class="absolute right-0 top-0 inline-flex size-10 items-center justify-center rounded-full border border-zinc-200 text-zinc-700 transition hover:border-red-500 hover:text-red-600 dark:border-zinc-700 dark:text-zinc-200 dark:hover:border-red-500 dark:hover:text-red-400"
+            wire:navigate
+            aria-label="Kembali ke landing page"
+        >
+            <svg class="size-4" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M17 10a.75.75 0 0 1-.75.75H5.56l3.22 3.22a.75.75 0 1 1-1.06 1.06l-4.5-4.5a.75.75 0 0 1 0-1.06l4.5-4.5a.75.75 0 1 1 1.06 1.06L5.56 9.25h10.69A.75.75 0 0 1 17 10Z" clip-rule="evenodd" />
+            </svg>
+        </a>
+
         <x-auth-header :title="__('Log in to your account')" :description="__('Enter your email and password below to log in')" />
 
         <!-- Session Status -->
